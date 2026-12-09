@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DigitalHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">💎 DigitalHub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#marketplace">Marketplace</a></li>
+                <li><a href="index.html#sell">Sell</a></li>
+                <li class="active"><a href="dashboard.html" class="btn-login">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+        <div class="container">
+            <h1>📊 Your Dashboard</h1>
+            
+            <!-- STATS -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3 id="totalProducts">0</h3>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3 id="totalEarnings">$0</h3>
+                        <p>Total Earnings</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="totalSales">0</h3>
+                        <p>Total Sales</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <h3 id="avgRating">4.8</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EARNINGS CHART -->
+            <div class="chart-section">
+                <h2>📈 Earnings Overview</h2>
+                <div class="earnings-info">
+                    <div class="earning-box">
+                        <p>This Month</p>
+                        <h3 id="monthEarnings">$0</h3>
+                    </div>
+                    <div class="earning-box">
+                        <p>Last Month</p>
+                        <h3 id="lastMonthEarnings">$0</h3>
+                    </div>
+                    <div class="earning-box">
+                        <p>Pending Payout</p>
+                        <h3 id="pendingPayout">$0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY PRODUCTS -->
+            <div class="my-products-section">
+                <h2>📦 My Products</h2>
+                <div id="myProductsGrid" class="products-grid">
+                    <!-- Products loaded by JavaScript -->
+                </div>
+            </div>
+
+            <!-- RECENT TRANSACTIONS -->
+            <div class="transactions-section">
+                <h2>💳 Recent Sales</h2>
+                <div id="transactionsList" class="transactions-list">
+                    <p class="empty-state">No sales yet. Start selling to see transactions here!</p>
+                </div>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="quick-actions">
+                <button class="btn btn-primary" onclick="document.location='index.html#sell'">➕ Add New Product</button>
+                <button class="btn btn-secondary" onclick="downloadReport()">📥 Download Report</button>
+                <button class="btn btn-secondary" onclick="showDemoData()">📊 Load Demo Data</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 DigitalHub. Making Digital Creators Rich.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        loadDashboard();
+    </script>
+</body>
+</html>
