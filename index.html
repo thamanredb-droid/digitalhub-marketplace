@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalHub - Buy & Sell Digital Products | Earn Money Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">💎 DigitalHub</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#marketplace">Marketplace</a></li>
+                <li><a href="#sell">Sell</a></li>
+                <li><a href="dashboard.html" class="btn-login">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Turn Your Skills Into Passive Income 🚀</h1>
+            <p>Buy premium digital products or sell your own creations and earn $5000+/month</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('marketplace').scrollIntoView({behavior: 'smooth'})">Start Buying</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('sell').scrollIntoView({behavior: 'smooth'})">Start Selling</button>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <h3>500+</h3>
+                <p>Products</p>
+            </div>
+            <div class="stat">
+                <h3>12K+</h3>
+                <p>Users</p>
+            </div>
+            <div class="stat">
+                <h3>$5.2M+</h3>
+                <p>Total Revenue</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKETPLACE SECTION -->
+    <section id="marketplace" class="marketplace">
+        <div class="container">
+            <h2>🛍️ Popular Digital Products</h2>
+            
+            <!-- FILTERS -->
+            <div class="filters">
+                <input type="text" id="searchBox" placeholder="Search products..." class="search-bar">
+                <select id="categoryFilter" class="filter-select">
+                    <option value="">All Categories</option>
+                    <option value="courses">Courses</option>
+                    <option value="templates">Templates</option>
+                    <option value="ebooks">Ebooks</option>
+                    <option value="designs">Designs</option>
+                    <option value="software">Software</option>
+                </select>
+                <select id="priceFilter" class="filter-select">
+                    <option value="">All Prices</option>
+                    <option value="0-50">$0 - $50</option>
+                    <option value="50-100">$50 - $100</option>
+                    <option value="100-500">$100 - $500</option>
+                    <option value="500+">$500+</option>
+                </select>
+            </div>
+
+            <!-- PRODUCTS GRID -->
+            <div id="productsGrid" class="products-grid">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SELL SECTION -->
+    <section id="sell" class="sell-section">
+        <div class="container">
+            <h2>📤 Start Selling Your Products</h2>
+            <div class="sell-container">
+                <div class="sell-form">
+                    <h3>Upload Your Product</h3>
+                    <form id="sellForm">
+                        <input type="text" id="productName" placeholder="Product Name" required>
+                        <textarea id="productDesc" placeholder="Product Description (Max 200 chars)" maxlength="200" required></textarea>
+                        
+                        <select id="productCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="courses">📚 Course</option>
+                            <option value="templates">🎨 Template</option>
+                            <option value="ebooks">📖 Ebook</option>
+                            <option value="designs">✨ Design</option>
+                            <option value="software">💻 Software</option>
+                        </select>
+
+                        <input type="number" id="productPrice" placeholder="Price ($) - Max $10,000" min="1" max="10000" required>
+                        
+                        <input type="text" id="sellerName" placeholder="Your Full Name" required>
+                        <input type="email" id="sellerEmail" placeholder="Your Email" required>
+                        
+                        <button type="submit" class="btn btn-primary">List Product</button>
+                    </form>
+                    <p class="form-note">📝 Note: Commission: 70% to you, 30% to platform.</p>
+                </div>
+
+                <div class="sell-benefits">
+                    <h3>💰 Why Sell With Us?</h3>
+                    <ul>
+                        <li>✅ <strong>70% Commission</strong> (Highest in Industry)</li>
+                        <li>✅ <strong>Instant Payouts</strong> (Weekly to Bank)</li>
+                        <li>✅ <strong>12K+ Active Buyers</strong></li>
+                        <li>✅ <strong>Free Marketing</strong> & Analytics</li>
+                        <li>✅ <strong>$0 Setup Fees</strong></li>
+                        <li>✅ <strong>24/7 Support</strong></li>
+                        <li>✅ <strong>Auto Downloads</strong> for Buyers</li>
+                        <li>✅ <strong>Lifetime Earnings</strong> Per Sale</li>
+                    </ul>
+                    <div class="earnings-example">
+                        <h4>💵 Earnings Example:</h4>
+                        <p>Sell 10 products at $50 = $3,500/month</p>
+                        <p>Sell 100 products at $50 = $35,000/month</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUCCESS MESSAGE -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>✅ Product Listed Successfully!</h2>
+            <p id="successMessage"></p>
+            <button class="btn btn-primary" onclick="goToDashboard()">View Dashboard</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 DigitalHub. Making Digital Creators Rich. | 
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Terms of Service</a> | 
+                <a href="#">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
